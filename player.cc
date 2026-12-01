@@ -11,6 +11,7 @@ export class Player {
     Level *level;
     int score;
     int hiScore;
+    bool turnover;
 
     public:
         Player();
@@ -33,4 +34,6 @@ export class Player {
         BoardComponent& getBoard();
         Level& getLevel();
         Block& getNextBlock();
+        virtual char getEffect() = 0;
+        void removeEffect(char effect);
 };

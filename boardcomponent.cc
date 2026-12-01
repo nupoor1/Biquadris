@@ -10,6 +10,6 @@ export class BoardComponent {
         virtual int clearFullRows() = 0;
         virtual bool isGameOver() = 0;
         virtual void dropStar() = 0;
-        virtual void onMove(Block &block) = 0;
+        virtual bool onMove(Block &block) = 0;
         virtual char visibleType(int row, int col) = 0;
 };

@@ -19,3 +19,28 @@ BoardComponent& Player::getBoard() {
 bool Player::isLost() {
     return board->isGameOver();
 }
+
+void Player::removeEffect(char effect) {
+    BoardComponent *current = board;
+    Effect *prev = nullptr;
+
+    while (current != nullptr) {
+        Effect *effect = static_cast<Effect*>(current);
+
+        if (effect->getEffect() == effect) {
+            BoardComponent* next = effect->removeStack();
+
+            if (prev == nullptr) {
+                board = next;
+            } else {
+                prev->setComponent(next);
+            }
+
+            delete effect;
+            return;
+        }
+
+        prev = effect;
+        current = effect->getComponent();
+    }
+}
