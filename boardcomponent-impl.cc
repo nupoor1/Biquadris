@@ -1,4 +1,3 @@
 module BoardComponent;
 
 BoardComponent::~BoardComponent() {}
-

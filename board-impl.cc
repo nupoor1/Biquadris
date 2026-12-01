@@ -1,34 +1,38 @@
-module board;
+module Board;
 
-import cell;
-import boardcomponent;
-import block;
+import Cell;
+import BoardComponent;
+import Block;
+
+void Board::placeBlock(Block &block) {}
+
+bool Board::canFit(Block &block) {}
 
 int Board::clearFullRows() {
     int cleared = 0;
 
-    for (i = 18; i > 0; --i) {
-        bool filled = false;
+    for (int i = 17; i >= 0; --i) {
+        bool filled = true;
 
         for (int j = 0; j < 11; ++j) {
-            if (!cells[i][j].occupied) (
+            if (!cells[i][j].occupied) {
                 filled = false;
                 break;
-            )
+            }
         }
 
         if (filled) {
             ++cleared;
 
-            for (int r = i; r > 0; --r) {
-                for (int c = 0; c < 11; ++c) {
-                    cells[r][c] = cells[r - 1][c];
+            for (int row = i; row > 0; --row) {
+                for (int col = 0; col < 11; ++col) {
+                    cells[row][col] = cells[row - 1][col];
                 }
             }
 
-            for (int c = 0; c < 11; ++c) {
-                cells[0][c].occupied = false;
-                cells[0][c].type = ' ';
+            for (int col = 0; col < 11; ++col) {
+                cells[0][col].occupied = false;
+                cells[0][col].type = ' ';
             }
 
             ++i;
@@ -39,7 +43,7 @@ int Board::clearFullRows() {
 }
 
 bool Board::isGameOver() {
-    for (row = 0; row < 0; ++row)  {
+    for (int row = 0; row < 3; ++row)  {
         for (int col = 0; col < 11; ++col) {
             if (cells[row][col].occupied) {
                 return true;
@@ -50,4 +54,14 @@ bool Board::isGameOver() {
     return false;
 }
 
-void Board::placeBlock(Block &block) {}
+void Board::dropStar() {}
+
+void Board::onMove(Block &block) {}
+
+char Board::visibleType(int row, int col) {
+    if (!cells[row][col].occupied) {
+        return ' ';
+    }
+
+    return cells[row][col].type;
+}
