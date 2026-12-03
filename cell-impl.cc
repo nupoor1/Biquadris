@@ -1,8 +1,19 @@
 module Cell;
 
+import Block;
+
 Cell:Cell() {
-    bool occupied = false;
-    char type = ' ';
+    occupied = false;
+    type = ' ';
+    block = nullptr;
+}
+
+void Cell::setOccupied(bool occupied) {
+    this->occupied = occupied;
+}
+
+void Cell::setType(char type) {
+    this->type = type;
 }
 
 bool Cell::isOccupied() {

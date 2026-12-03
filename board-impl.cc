@@ -3,10 +3,37 @@ module Board;
 import Cell;
 import BoardComponent;
 import Block;
+import <vector>;
 
-void Board::placeBlock(Block &block) {}
+Board::~Board() {
+    for (Block *block : placedblocks) {
+        delete block;
+    }
+}
 
-bool Board::canFit(Block &block) {}
+void Board::placeBlock(Block &block) {
+    if (!canFit(block)) {
+        return;
+    }
+
+    placedblocks.push_back(&block);
+
+    for (const Position &position : block.getCells()) {
+        cells[pos.row][pos.col].occupied = true;
+        cells[pos.row][pos.col].type = block.getType();
+        cells[pos.row][pos.col].block = &block;
+    }
+}
+
+bool Board::canFit(Block &block) {
+    for (const Position &position : block.getCells()) (
+        if (cells[pos.row][pos.col].occupied) {
+            return false;
+        }
+    )
+
+    return true;
+}
 
 int Board::clearFullRows() {
     int cleared = 0;
@@ -23,6 +50,10 @@ int Board::clearFullRows() {
 
         if (filled) {
             ++cleared;
+
+            for (int col = 0; col < 11; ++col) {
+                cells[i][col].block->loseCell();
+            }
 
             for (int row = i; row > 0; --row) {
                 for (int col = 0; col < 11; ++col) {
@@ -54,9 +85,9 @@ bool Board::isGameOver() {
     return false;
 }
 
-void Board::dropStar() {}
-
-void Board::onMove(Block &block) {}
+bool Board::onMove(Block &block) {
+    return false;
+}
 
 char Board::visibleType(int row, int col) {
     if (!cells[row][col].occupied) {
@@ -64,4 +95,12 @@ char Board::visibleType(int row, int col) {
     }
 
     return cells[row][col].type;
+}
+
+char Board::getEffect() {
+    return ' ';
+}
+
+BoardComponent* Board::removeEffect(char effect) {
+    return this;
 }

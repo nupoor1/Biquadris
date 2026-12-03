@@ -6,6 +6,6 @@ import Player;
 export class ForceEffect : public Effect {
     public:
         ForceEffect(BoardComponent* component);
-        void change(Player& opponent, char type);
+        static bool change(Player& opponent, char type);
         char getEffect() override;
 };

@@ -15,5 +15,5 @@ char BlindEffect::visibleType(int row, int col) {
 }
 
 char BlindEffect::getEffect() {
-    return 'blind';
+    return 'b';
 }

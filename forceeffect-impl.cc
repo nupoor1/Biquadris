@@ -7,10 +7,10 @@ ForceEffect::ForceEffect(BoardComponent* component) {
     this->component = component;
 }
 
-void ForceEffect::change(Player& opponent, char type) {
-    opponent.setBlock(type);
+bool ForceEffect::change(Player& opponent, char type) {
+    return opponent.setBlock(type);
 }
 
 char ForceEffect::getEffect() {
-    return 'force';
+    return 'f';
 }

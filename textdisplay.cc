@@ -11,6 +11,7 @@ export class TextDisplay : public Observer {
     char boards[2][15][11];
     int scores[2];
     int levels[2];
+    char nextblocks[2];
     
     public:
         TextDisplay(Game *game);

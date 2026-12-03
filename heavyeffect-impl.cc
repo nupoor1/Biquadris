@@ -12,9 +12,22 @@ bool HeavyEffect::onMove(Block& block) {
         return true;
     }
 
+    for (int i = 0; i < 2; ++i) {
+        Block *temp = block.clone();
+        temp->moveDown();
+        bool fits = component->canFit(*temp);
+        delete temp;
+
+        if (!fits) {
+            return true;
+        }
+        
+        block.moveDown();
+    }
+
     return false;
 }
 
 char HeavyEffect::getEffect() {
-    return 'heavy';
+    return 'h';
 }

@@ -20,4 +20,5 @@ export class Effect : public BoardComponent {
         BoardComponent* setComponent(BoardComponent* component);
         BoardComponent* getComponent();
         BoardComponent* removeStack();
+        BoardComponent* removeEffect(char effect) override;
 }

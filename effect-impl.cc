@@ -41,6 +41,8 @@ char Effect::visibleType(int row, int col) {
 
 BoardComponent* Effect::setComponent(BoardComponent* component) {
     this->component = component
+
+    return this->component;
 }
 
 BoardComponent* Effect::getComponent() {
@@ -52,4 +54,18 @@ BoardComponent* Effect::removeStack() {
     component = nullptr;
 
     return temp;
+}
+
+BoardComponent* Effect::removeEffect(char effect) {
+    if (getEffect() == effect) {
+        BoardComponent* temp = component;
+        component = nullptr;
+        
+        delete this;
+        
+        return temp;
+    }
+
+    component = component->removeEffect(effect);
+    return this;
 }
