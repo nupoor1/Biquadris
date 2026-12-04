@@ -1,6 +1,7 @@
 export module TBlock;
 
 import Block;
+import <vector>;
 
 export class TBlock : public Block {
   public:

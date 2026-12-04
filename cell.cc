@@ -1,6 +1,7 @@
 export module Cell;
 
 import Block;
+import <vector>;
 
 export class Cell {
     bool occupied;

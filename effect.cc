@@ -2,6 +2,7 @@ export module Effect;
 
 import BoardComponent;
 import Block;
+import <vector>;
 
 export class Effect : public BoardComponent {
     protected:

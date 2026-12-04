@@ -4,6 +4,8 @@ import <vector>;
 
 Block::Block(char type, int level, const std::vector<Position> &cells): type(type), level(level), cellsRemaining(static_cast<int>(cells.size())), heaviness(0), cells(cells) {}
 
+Block::Block(const Block &other) = default;
+
 Block::~Block() {}
 
 void Block::shift(int dRow, int dCol) {

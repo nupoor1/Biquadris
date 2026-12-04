@@ -1,6 +1,7 @@
 export module OBlock;
 
 import Block;
+import <vector>;
 
 export class OBlock : public Block {
   public:

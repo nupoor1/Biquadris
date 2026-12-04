@@ -1,6 +1,7 @@
 module DisappearBlock;
 
 import Block;
+import <vector>;
 
 DisappearBlock::DisappearBlock(Block *shape): Block{shape->getType(), shape->getLevel(), shape->getCells()}, turnsLeft{10} {
     setHeaviness(shape->getHeaviness());

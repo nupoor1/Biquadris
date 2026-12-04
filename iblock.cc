@@ -1,6 +1,7 @@
 export module IBlock;
 
 import Block;
+import <vector>;
 
 export class IBlock : public Block {
   public:

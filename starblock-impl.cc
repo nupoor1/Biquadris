@@ -1,6 +1,7 @@
 module StarBlock;
 
 import Block;
+import <vector>;
 
 StarBlock::StarBlock(int level): Block('*', level, {{Block::spawnRow, 5}}) {}
 

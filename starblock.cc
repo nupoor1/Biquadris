@@ -1,6 +1,7 @@
 export module StarBlock;
 
 import Block;
+import <vector>;
 
 export class StarBlock : public Block {
   public:

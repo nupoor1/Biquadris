@@ -1,6 +1,7 @@
 export module LBlock;
 
 import Block;
+import <vector>;
 
 export class LBlock : public Block {
   public:

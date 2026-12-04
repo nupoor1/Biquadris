@@ -1,6 +1,7 @@
 module TBlock;
 
 import Block;
+import <vector>;
 
 namespace {
     const int bottom = Block::spawnRow;

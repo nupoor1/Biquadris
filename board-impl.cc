@@ -3,6 +3,7 @@ module Board;
 import Cell;
 import BoardComponent;
 import Block;
+import <vector>;
 
 // Board does not own blocks - player owns every placed Block
 // Cells only hold non owning Block* so full block clears can be detected

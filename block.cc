@@ -18,7 +18,7 @@ export class Block {
 
   protected:
     Block(char type, int level, const std::vector<Position> &cells);
-    Block(const Block &other) = default;
+    Block(const Block &other);
 
   public:
     // Row of the bottom left cell when a block spawns (first visible row).

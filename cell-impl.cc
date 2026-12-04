@@ -1,6 +1,7 @@
 module Cell;
 
 import Block;
+import <vector>;
 
 Cell::Cell() : occupied{false}, type{' '}, block{nullptr} {}
 

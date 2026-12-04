@@ -1,6 +1,7 @@
 export module ZBlock;
 
 import Block;
+import <vector>;
 
 export class ZBlock : public Block {
   public:

@@ -3,6 +3,7 @@ export module Board;
 import Cell;
 import BoardComponent;
 import Block;
+import <vector>;
 
 export class Board : public BoardComponent {
     Cell cells[18][11];

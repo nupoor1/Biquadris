@@ -1,6 +1,7 @@
 export module BoardComponent;
 
 import Block;
+import <vector>;
 
 export class BoardComponent {
     public:

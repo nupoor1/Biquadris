@@ -3,6 +3,7 @@ module HeavyEffect;
 import Effect;
 import BoardComponent;
 import Block;
+import <vector>;
 
 HeavyEffect::HeavyEffect(BoardComponent* component) : Effect{component} {}
 

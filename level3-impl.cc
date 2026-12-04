@@ -2,6 +2,7 @@ module Level3;
 
 import Level;
 import Block;
+import <vector>;
 import DisappearBlock;
 import <string>;
 import <cstdlib>;

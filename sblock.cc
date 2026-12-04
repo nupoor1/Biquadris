@@ -1,6 +1,7 @@
 export module SBlock;
 
 import Block;
+import <vector>;
 
 export class SBlock : public Block {
   public:

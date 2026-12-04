@@ -3,6 +3,7 @@ export module HeavyEffect;
 import Effect;
 import BoardComponent;
 import Block;
+import <vector>;
 
 export class HeavyEffect : public Effect {
     public:

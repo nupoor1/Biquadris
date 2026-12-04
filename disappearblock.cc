@@ -1,6 +1,7 @@
 export module DisappearBlock;
 
 import Block;
+import <vector>;
 
 // Keeps the inner block's letter (I/J/L/O/S/Z/T) so the display is unchanged.
 export class DisappearBlock : public Block {

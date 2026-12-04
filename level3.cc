@@ -2,6 +2,7 @@ export module Level3;
 
 import Level;
 import Block;
+import <vector>;
 import <string>;
 
 export class Level3 : public Level {

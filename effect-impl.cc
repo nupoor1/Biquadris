@@ -2,6 +2,7 @@ module Effect;
 
 import BoardComponent;
 import Block;
+import <vector>;
 
 Effect::Effect(BoardComponent* component) : component{component} {}
 
