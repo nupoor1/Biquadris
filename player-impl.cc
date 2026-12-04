@@ -240,8 +240,6 @@ bool Player::setBlock(char type) {
         newblock = new ZBlock(lvl);
     } else if (type == 'T') {
         newblock = new TBlock(lvl);
-    } else if (type == '*') {
-        newblock = new StarBlock(lvl);
     } else {
         return false;
     }
