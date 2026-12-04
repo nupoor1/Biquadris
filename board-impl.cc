@@ -106,3 +106,22 @@ char Board::getEffect() {
 BoardComponent* Board::removeEffect(char effect) {
     return this;
 }
+
+bool Block::tick() {return false;}
+
+// row clears shift Cell copies but not Block positions
+void Board::removeBlock(Block *block) {
+    if (block == nullptr) {
+        return;
+    }
+
+    for (int row = 0; row < 18; ++row) {
+        for (int col = 0; col < 11; ++col) {
+            if (cells[row][col].block == block) {
+                cells[row][col].occupied = false;
+                cells[row][col].type = ' ';
+                cells[row][col].block = nullptr;
+            }
+        }
+    }
+}

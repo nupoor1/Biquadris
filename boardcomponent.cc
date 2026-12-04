@@ -13,4 +13,5 @@ export class BoardComponent {
         virtual char visibleType(int row, int col) = 0;
         virtual char getEffect() = 0;
         virtual BoardComponent* removeEffect(char effect) = 0;
+        virtual void removeBlock(Block *block) = 0;
 };

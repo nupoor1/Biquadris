@@ -39,6 +39,10 @@ char Effect::visibleType(int row, int col) {
     component->visibleType(row, col);
 }
 
+void Effect::removeBlock(Block *block) {
+    component->removeBlock(block);
+}
+
 BoardComponent* Effect::setComponent(BoardComponent* component) {
     this->component = component
 

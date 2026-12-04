@@ -16,5 +16,6 @@ export class Board : public BoardComponent {
         bool onMove(Block &block) override;
         char visibleType(int row, int col) override;
         char getEffect() override;
+        void removeBlock(Block *block) override;
         BoardComponent* removeEffect(char effect) override;
 };

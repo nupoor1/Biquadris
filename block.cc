@@ -51,4 +51,5 @@ export class Block {
     int getCellsRemaining() const;
     bool isCleared() const;
     int getPoints() const; // (level + 1)^2
+    virtual bool tick();
 };

@@ -15,6 +15,7 @@ export class Effect : public BoardComponent {
         int clearFullRows() override;
         bool isGameOver() override;
         void dropStar() override;
+        void removeBlock(Block *block) override;
         virtual bool onMove(Block& block) = 0;
         virtual char visibleType(int row, int col) = 0;
         BoardComponent* setComponent(BoardComponent* component);
