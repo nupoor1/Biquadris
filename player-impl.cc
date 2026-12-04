@@ -49,8 +49,8 @@ void Player::moveLeft(int times) {
         return;
     }
     
-    if (level->isHeavy()) {
-        moveDown(1);
+    if (current->getHeaviness() > 0) {
+        moveDown(current->getHeaviness());
     }
 }
 
@@ -72,8 +72,8 @@ void Player::moveRight(int times) {
         return;
     }
     
-    if (level->isHeavy()) {
-        moveDown(1);
+    if (current->getHeaviness() > 0) {
+        moveDown(current->getHeaviness());
     }
 }
 
@@ -102,8 +102,8 @@ void Player::rotateCW(int times) {
         delete temp;
     }
     
-    if (level->isHeavy()) {
-        moveDown(1);
+    if (current->getHeaviness() > 0) {
+        moveDown(current->getHeaviness());
     }
 }
 
@@ -119,8 +119,8 @@ void Player::rotateCCW(int times) {
         delete temp;
     }
     
-    if (level->isHeavy()) {
-        moveDown(1);
+    if (current->getHeaviness() > 0) {
+        moveDown(current->getHeaviness());
     }
 }
 
@@ -242,6 +242,12 @@ bool Player::setBlock(char type) {
         newblock = new TBlock(lvl);
     } else {
         return false;
+    }
+
+    if (level->isHeavy()) {
+        newblock->setHeaviness(1);
+    } else {
+        newblock->setHeaviness(0);
     }
 
     delete current;

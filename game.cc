@@ -18,8 +18,8 @@ export class Game : public Subject {
 
     public:
         Game() : currentPlayerIndex(0), specialPending(false) {
-            players[0].setScriptFile("sequence1.txt");
-            players[1].setScriptFile("sequence2.txt");
+            players[0].setScriptFile("biquadris_sequence1.txt");
+            players[1].setScriptFile("biquadris_sequence2.txt");
         }
         void restart();
         Player& currentPlayer();

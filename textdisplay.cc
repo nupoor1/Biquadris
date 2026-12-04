@@ -13,6 +13,7 @@ export class TextDisplay : public Observer {
     Game *game;
     char boards[2][rows][cols];
     int scores[2];
+    int hiScores[2];
     int levels[2];
     char nextGrid[2][2][4];
 

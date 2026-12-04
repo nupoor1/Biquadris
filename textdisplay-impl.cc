@@ -25,6 +25,7 @@ void TextDisplay::notify() {
     for (int i = 0; i < 2; ++i) {
         Player &player = game->getPlayer(i);
         scores[i] = player.getScore();
+        hiScores[i] = player.getHiScore();
         levels[i] = player.getLevel().getLevelNum();
         BoardComponent &board = player.getBoard();
 
@@ -72,8 +73,9 @@ void TextDisplay::notify() {
 }
 
 std::ostream &operator<<(std::ostream &os, const TextDisplay &textdisplay) {
-    os << "Level:    " << textdisplay.levels[0] << "     " << "Level:    " << textdisplay.levels[1] << endl;
-    os << "Score:    " << textdisplay.scores[0] << "     " << "Score:    " << textdisplay.scores[1] << endl;
+    os << "Level: " << textdisplay.levels[0] << "        " << "Level: " << textdisplay.levels[1] << endl;
+    os << "Score: " << textdisplay.scores[0] << "        " << "Score: " << textdisplay.scores[1] << endl;
+    os << "Hi: " << textdisplay.hiScores[0] << "           " << "Hi: " << textdisplay.hiScores[1] << endl;
     os << "-----------" << "     " << "-----------" << endl;
 
     for (int row = 0; row < TextDisplay::rows; ++row) {
