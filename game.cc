@@ -17,7 +17,10 @@ export class Game : public Subject {
     bool specialPending;
 
     public:
-        Game() : currentPlayerIndex(0), specialPending(false) {};
+        Game() : currentPlayerIndex(0), specialPending(false) {
+            players[0].setScriptFile("sequence1.txt");
+            players[1].setScriptFile("sequence2.txt");
+        }
         void restart();
         Player& currentPlayer();
         void switchTurn();

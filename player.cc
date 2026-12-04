@@ -9,6 +9,8 @@ import Effect;
 import BlindEffect;
 import HeavyEffect;
 import ForceEffect;
+import <string>;
+import <vector>;
 
 export class Player {
     BoardComponent *board;
@@ -20,7 +22,11 @@ export class Player {
     bool turnover;
     int lastCleared;
     int startLevel;
+    std::string scriptFile;
     std::vector<Block*> placed;
+
+    // Level 4: drops a 1x1 star block into the centre column.
+    void dropStar();
 
     public:
         Player() : board(new Board()), current(nullptr), next(nullptr), level(nullptr), score(0), hiScore(0), turnover(false),
@@ -52,4 +58,5 @@ export class Player {
         void removeEffect(char effect);
         void addEffect(char effect);
         void setstartLevel(int n);
+        void setScriptFile(const std::string &file);
 };

@@ -3,12 +3,22 @@ module Player;
 import BoardComponent;
 import Board;
 import Block;
+import IBlock;
+import JBlock;
+import LBlock;
+import OBlock;
+import SBlock;
+import ZBlock;
+import TBlock;
+import StarBlock;
 import Level;
 import LevelFactory;
 import Effect;
 import BlindEffect;
 import HeavyEffect;
 import ForceEffect;
+import <string>;
+import <vector>;
 
 Player::~Player() {
     delete board;
@@ -143,6 +153,10 @@ void Player::drop() {
         score += lineScore * lineScore;
     }
 
+    if (level->onBlockPlaced(clearedrows)) {
+        dropStar();
+    }
+
     // (block's level + 1)^2 per fully cleared block
     for (auto it = placed.begin(); it != placed.end(); ) {
         if ((*it)->isCleared()) {
@@ -187,7 +201,7 @@ void Player::restart() {
     delete next;
     delete level;
     board = new Board();
-    level = LevelFactory::makeLevel(startLevel);;
+    level = LevelFactory::makeLevel(startLevel, scriptFile);
     current = level->createBlock();
     next = level->createBlock();
     
@@ -199,20 +213,20 @@ void Player::restart() {
 
 void Player::levelUp() {
     int n = level->getLevelNum();
-    if (n >= 4) {
+    if (n >= LevelFactory::maxLevel) {
         return;
     }
-    Level *newLevel = LevelFactory::makeLevel(n + 1);
+    Level *newLevel = LevelFactory::makeLevel(n + 1, scriptFile);
     delete level;
     level = newLevel;
 }
 
 void Player::levelDown() {
     int n = level->getLevelNum();
-    if (n <= 0) {
+    if (n <= LevelFactory::minLevel) {
         return;
     }
-    Level *newLevel = LevelFactory::makeLevel(n - 1);
+    Level *newLevel = LevelFactory::makeLevel(n - 1, scriptFile);
     delete level;
     level = newLevel;
 }
@@ -287,4 +301,40 @@ void Player::addEffect(char effect) {
 
 void Player::setstartLevel(int n) {
     startLevel = n;
+}
+
+void Player::setScriptFile(const std::string &file) {
+    scriptFile = file;
+}
+
+void Player::dropStar() {
+    Block *star = new StarBlock(level->getLevelNum());
+
+    if (!board->canFit(*star)) {
+        delete star;
+        return;
+    }
+
+    while (true) {
+        Block *temp = star->clone();
+        temp->moveDown();
+        bool fits = board->canFit(*temp);
+        delete temp;
+
+        if (!fits) {
+            break;
+        }
+
+        star->moveDown();
+    }
+
+    board->placeBlock(*star);
+    placed.push_back(star);
+
+    int clearedrows = board->clearFullRows();
+
+    if (clearedrows > 0) {
+        int lineScore = level->getLevelNum() + clearedrows;
+        score += lineScore * lineScore;
+    }
 }
