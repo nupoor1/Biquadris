@@ -3,34 +3,33 @@ module Board;
 import Cell;
 import BoardComponent;
 import Block;
-import <vector>;
 
-Board::~Board() {
-    for (Block *block : placedblocks) {
-        delete block;
-    }
-}
+// Board does not own blocks - player owns every placed Block
+// Cells only hold non owning Block* so full block clears can be detected
+Board::~Board() {}
 
 void Board::placeBlock(Block &block) {
     if (!canFit(block)) {
         return;
     }
 
-    placedblocks.push_back(&block);
-
     for (const Position &position : block.getCells()) {
-        cells[pos.row][pos.col].occupied = true;
-        cells[pos.row][pos.col].type = block.getType();
-        cells[pos.row][pos.col].block = &block;
+        cells[position.row][position.col].occupied = true;
+        cells[position.row][position.col].type = block.getType();
+        cells[position.row][position.col].block = &block;
     }
 }
 
 bool Board::canFit(Block &block) {
-    for (const Position &position : block.getCells()) (
-        if (cells[pos.row][pos.col].occupied) {
+    for (const Position &position : block.getCells()) {
+        if (position.row < 0 || position.row >= 18 || position.col < 0 || position.col >= 11) {
             return false;
         }
-    )
+
+        if (cells[position.row][position.col].occupied) {
+            return false;
+        }
+    }
 
     return true;
 }
@@ -52,7 +51,9 @@ int Board::clearFullRows() {
             ++cleared;
 
             for (int col = 0; col < 11; ++col) {
-                cells[i][col].block->loseCell();
+                if (cells[i][col].block != nullptr) {
+                    cells[i][col].block->loseCell();
+                }
             }
 
             for (int row = i; row > 0; --row) {
@@ -64,6 +65,7 @@ int Board::clearFullRows() {
             for (int col = 0; col < 11; ++col) {
                 cells[0][col].occupied = false;
                 cells[0][col].type = ' ';
+                cells[0][col].block = nullptr;
             }
 
             ++i;
@@ -74,7 +76,7 @@ int Board::clearFullRows() {
 }
 
 bool Board::isGameOver() {
-    for (int row = 0; row < 3; ++row)  {
+    for (int row = 0; row < 3; ++row) {
         for (int col = 0; col < 11; ++col) {
             if (cells[row][col].occupied) {
                 return true;
