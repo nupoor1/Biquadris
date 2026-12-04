@@ -8,7 +8,7 @@ import LevelFactory;
 import Effect;
 import BlindEffect;
 import HeavyEffect;
-import ForceEffect;s
+import ForceEffect;
 
 export class Player {
     BoardComponent *board;
@@ -18,12 +18,17 @@ export class Player {
     int score;
     int hiScore;
     bool turnover;
+    int lastCleared;
     int startLevel;
     std::vector<Block*> placed;
 
     public:
         Player() : board(new Board()), current(nullptr), next(nullptr), level(nullptr), score(0), hiScore(0), turnover(false),
-                    startLevel(0) {};
+                    lastCleared(0), startLevel(0) {};
+
+        bool isTurnOver() const;
+        int getLastCleared() const;
+        void resetTurnOver();
         ~Player();
         Player(const Player& other) = delete;
         Player& operator=(const Player& other) = delete;

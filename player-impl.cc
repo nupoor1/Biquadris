@@ -132,19 +132,21 @@ void Player::drop() {
         }
     }
 
-    int dropLevel = current->getLevel();
     board->placeBlock(*current);
     placed.push_back(current);
     current = nullptr;
     int clearedrows = board->clearFullRows();
 
+    // (current level + rows cleared)^2
     if (clearedrows > 0) {
-        score += ((current->getLevelGenerated()) + clearedrows) * ((current->getLevelGenerated()) + clearedrows);
+        int lineScore = level->getLevelNum() + clearedrows;
+        score += lineScore * lineScore;
     }
 
+    // (block's level + 1)^2 per fully cleared block
     for (auto it = placed.begin(); it != placed.end(); ) {
         if ((*it)->isCleared()) {
-            score += ((*it)->getLevelGenerated() + 1) * ((*it)->getLevelGenerated() + 1);
+            score += (*it)->getPoints();
 
             delete *it;
             it = placed.erase(it);
@@ -159,12 +161,27 @@ void Player::drop() {
 
     current = next;
     next = level->createBlock();
+    lastCleared = clearedrows;
     turnover = true;
+}
+
+bool Player::isTurnOver() const {
+    return turnover;
+}
+
+int Player::getLastCleared() const {
+    return lastCleared;
+}
+
+void Player::resetTurnOver() {
+    turnover = false;
+    lastCleared = 0;
 }
 
 void Player::restart() {
     score = 0;
     turnover = false;
+    lastCleared = 0;
     delete board;
     delete current;
     delete next;
@@ -177,10 +194,28 @@ void Player::restart() {
     for (Block *block : placed) {
         delete block;
     }
+    placed.clear();
 }
 
-void Player::levelUp();
-void Player::levelDown();
+void Player::levelUp() {
+    int n = level->getLevelNum();
+    if (n >= 4) {
+        return;
+    }
+    Level *newLevel = LevelFactory::makeLevel(n + 1);
+    delete level;
+    level = newLevel;
+}
+
+void Player::levelDown() {
+    int n = level->getLevelNum();
+    if (n <= 0) {
+        return;
+    }
+    Level *newLevel = LevelFactory::makeLevel(n - 1);
+    delete level;
+    level = newLevel;
+}
 
 bool Player::setBlock(char type) {
     Block *newblock = nullptr;

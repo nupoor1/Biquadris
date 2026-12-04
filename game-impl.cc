@@ -2,7 +2,6 @@ module Game;
 
 import Observer;
 import Player;
-import CommandInterpreter;
 import <iostream>;
 import <string>;
 import Effect;
@@ -12,48 +11,11 @@ import ForceEffect;
 
 using namespace std;
 
-Game::~Game() {
-    delete commandInterpreter;
-}
-
-void Game::play() {
-    string input;
-
-    while (cin >> input) {
-        currentPlayer().removeEffect('b');
-        currentPlayer().removeEffect('h');
-        
-        commandInterpreter->parse(input);
-        bool droppedblock = commandInterpreter->execute(*this);
-        
-        if (droppedblock) {
-            if (currentPlayer().isLost()) {
-                string playagain;
-
-                cout << "Player " << 1 - currentPlayerIndex << " wins!" << endl;
-                cout << "Play again? 'Y' for yes, anything else to exit. ";
-
-                cin >> playagain;
-
-                if (playagain == "Y") {
-                    switchTurn();
-                    restart();
-                } else {
-                    return;
-                }
-            }
-
-            switchTurn();
-        }
-    }
-}
-
 void Game::restart() {
     players[0].restart();
     players[1].restart();
     currentPlayerIndex = 0;
-
-    notifyObservers();
+    specialPending = false;
 }
 
 Player& Game::currentPlayer() {
@@ -66,31 +28,92 @@ Player& Game::getPlayer(int index) {
 
 void Game::switchTurn() {
     currentPlayerIndex = 1 - currentPlayerIndex;
-
-    notifyObservers();
 }
 
-void Game::applySpecialAction(string action) {
-    Player& opponent = players[1 - currentPlayerIndex];
+void Game::drop(int times) {
+    Player &player = currentPlayer();
+    bool earnedSpecial = false;
+
+    for (int i = 0; i < times; ++i) {
+        if (player.isLost()) {
+            break;
+        }
+
+        player.drop();
+
+        // Record now; the next drop overwrites getLastCleared().
+        if (player.getLastCleared() >= 2) {
+            earnedSpecial = true;
+        }
+    }
+
+    checkTurnEnd(earnedSpecial);
+}
+
+void Game::checkTurnEnd(bool earnedSpecial) {
+    Player &player = currentPlayer();
+
+    if (!player.isTurnOver()) {
+        return;
+    }
+
+    int cleared = player.getLastCleared();
+    player.resetTurnOver();
+
+    player.removeEffect('b');
+    player.removeEffect('h');
+
+    if (cleared >= 2 || earnedSpecial) {
+        specialPending = true;
+    } else {
+        switchTurn();
+    }
+}
+
+bool Game::specialActionPending() const {
+    return specialPending;
+}
+
+bool Game::applySpecialAction(const string &action, char forcedBlock) {
+    if (!specialPending) {
+        return false;
+    }
+
+    Player &opponent = players[1 - currentPlayerIndex];
 
     if (action == "blind") {
         opponent.addEffect('b');
     } else if (action == "heavy") {
         opponent.addEffect('h');
     } else if (action == "force") {
-        char block;
-
-        while (cin >> block) {
-            if (block == 'I' || block == 'J' || block == 'L' ||block == 'O' || block == 'S' || block == 'Z' || 
-                block == 'T' || block == '*') {
-                opponent.setBlock(block);
-
-                break;
-            } else {
-                cout << "Invalid input. Please try again with a valid block." << endl;
-            }
+        if (!opponent.setBlock(forcedBlock)) {
+            return false;
         }
     } else {
-        cout << "Invalid special action. Please try again with a valid effect." << endl;
+        return false;
     }
+
+    specialPending = false;
+    switchTurn();
+    return true;
+}
+
+bool Game::isOver() {
+    return players[0].isLost() || players[1].isLost();
+}
+
+int Game::winner() {
+    if (players[0].isLost()) {
+        return 1;
+    }
+
+    if (players[1].isLost()) {
+        return 0;
+    }
+
+    return -1;
+}
+
+void Game::render() {
+    notifyObservers();
 }

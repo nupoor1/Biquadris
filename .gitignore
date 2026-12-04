@@ -8,3 +8,19 @@ group.txt
 plan.pdf
 projectGuidelines.pdf
 uml.pdf
+CS 246 Biquadris Plan.pdf
+biquadris.pdf
+biquadris-uml.png
+biquadris-uml-crops/
+materials/
+
+# build output
+*.o
+gcm.cache/
+biquadris
+
+# editor / OS files
+.DS_Store
+.vscode/
+.idea/
+.claude/
