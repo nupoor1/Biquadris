@@ -147,7 +147,6 @@ void Player::drop() {
     current = nullptr;
     int clearedrows = board->clearFullRows();
 
-    // (current level + rows cleared)^2
     if (clearedrows > 0) {
         int lineScore = level->getLevelNum() + clearedrows;
         score += lineScore * lineScore;
@@ -157,7 +156,6 @@ void Player::drop() {
         dropStar();
     }
 
-    // (block's level + 1)^2 per fully cleared block
     for (auto it = placed.begin(); it != placed.end(); ) {
         if ((*it)->isCleared()) {
             score += (*it)->getPoints();

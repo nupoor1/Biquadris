@@ -48,7 +48,6 @@ void LevelDownCmd::execute(Game &game, int times, istream &in) {
 
 SetBlockCmd::SetBlockCmd(char type) : type{type} {}
 
-// Repeating a block swap has no extra effect, so any multiplier above 0 runs once.
 void SetBlockCmd::execute(Game &game, int times, istream &in) {
     if (times > 0) {
         game.currentPlayer().setBlock(type);
@@ -59,12 +58,10 @@ void RestartCmd::execute(Game &game, int times, istream &in) {
     game.restart();
 }
 
-// TODO: confirm Level API (setRandom)
 void RandomCmd::execute(Game &game, int times, istream &in) {
     game.currentPlayer().getLevel().setRandom(true);
 }
 
-// TODO: confirm Level API (setSequenceFile, setRandom)
 void NoRandomCmd::execute(Game &game, int times, istream &in) {
     string file;
     if (!(in >> file)) { return; }

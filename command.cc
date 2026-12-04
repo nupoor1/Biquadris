@@ -3,13 +3,10 @@ export module Command;
 import Game;
 import <iostream>;
 
-// Abstract base for all player commands (Command pattern).
 export class Command {
   public:
     virtual ~Command();
 
-    //   times - the multiplier ("3ri" -> 3, default 1)
-    //   in    - source stream for command arguments (norandom FILE, sequence FILE)
     virtual void execute(Game &game, int times, std::istream &in) = 0;
 };
 
@@ -53,7 +50,6 @@ export class LevelDownCmd : public Command {
     void execute(Game &game, int times, std::istream &in) override;
 };
 
-// Shared by all seven block commands (I, J, L, O, S, Z, T).
 export class SetBlockCmd : public Command {
     char type;
 

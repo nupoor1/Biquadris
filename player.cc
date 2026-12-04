@@ -25,7 +25,6 @@ export class Player {
     std::string scriptFile;
     std::vector<Block*> placed;
 
-    // Level 4: drops a 1x1 star block into the centre column.
     void dropStar();
 
     public:

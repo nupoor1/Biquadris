@@ -55,7 +55,6 @@ bool CommandInterpreter::splitMultiplier(const string &word, int &times, string 
 string CommandInterpreter::resolve(const string &name) const {
     if (name.empty()) { return ""; }
 
-    // Exact match first: a full name may also prefix another name ("left", "left2").
     if (commands.count(name)) { return name; }
 
     string match;
@@ -106,7 +105,7 @@ void CommandInterpreter::runOne(Game &game, const string &word, istream &in) {
     }
 
     cmd->execute(game, times, in);
-    game.checkTurnEnd();   // heavy moves can drop a block
+    game.checkTurnEnd();
 
     if (!game.isOver() && game.specialActionPending()) {
         promptSpecialAction(game, in);
@@ -171,7 +170,7 @@ SequenceCmd::SequenceCmd(CommandInterpreter *interpreter) : interpreter{interpre
 
 void SequenceCmd::execute(Game &game, int times, istream &in) {
     string fileName;
-    if (!(in >> fileName)) { return; }   // consume FILE even for 0sequence
+    if (!(in >> fileName)) { return; }
 
     if (!interpreter->enterNested()) {
         cout << "sequence: nested too deeply, skipping " << fileName << endl;
@@ -234,7 +233,6 @@ void MacroCmd::execute(Game &game, int times, istream &in) {
     }
 
     for (int i = 0; i < times; ++i) {
-        // Stream the body so commands read arguments from the macro.
         string text;
         for (auto &w : body) { text += w + " "; }
         istringstream words{text};

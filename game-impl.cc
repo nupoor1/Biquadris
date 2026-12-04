@@ -41,7 +41,6 @@ void Game::drop(int times) {
 
         player.drop();
 
-        // Record now; the next drop overwrites getLastCleared().
         if (player.getLastCleared() >= 2) {
             earnedSpecial = true;
         }

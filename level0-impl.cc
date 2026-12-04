@@ -11,7 +11,6 @@ Level0::Level0(const string &scriptFile) : Level{0} {
 }
 
 Block *Level0::createBlock() {
-    // Unreadable or empty file: fall back to equal odds instead of crashing.
     if (!hasSequence()) { return randomBlock("IJLOSZT"); }
     return nextInSequence();
 }
