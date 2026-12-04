@@ -1,11 +1,10 @@
 module HeavyEffect;
 
 import Effect;
-import Board;
+import BoardComponent;
+import Block;
 
-HeavyEffect::HeavyEffect(BoardComponent* component) {
-    this->component = component;
-}
+HeavyEffect::HeavyEffect(BoardComponent* component) : Effect{component} {}
 
 bool HeavyEffect::onMove(Block& block) {
     if (component->onMove(block)) {

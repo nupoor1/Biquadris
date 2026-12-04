@@ -1,6 +1,7 @@
 export module BlindEffect;
 
 import Effect;
+import BoardComponent;
 
 export class BlindEffect : public Effect {
     public:

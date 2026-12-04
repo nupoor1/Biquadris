@@ -1,7 +1,8 @@
 export module HeavyEffect;
 
 import Effect;
-import Board;
+import BoardComponent;
+import Block;
 
 export class HeavyEffect : public Effect {
     public:

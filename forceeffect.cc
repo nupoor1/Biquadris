@@ -1,11 +1,10 @@
 export module ForceEffect;
 
 import Effect;
-import Player;
+import BoardComponent;
 
 export class ForceEffect : public Effect {
     public:
         ForceEffect(BoardComponent* component);
-        static bool change(Player& opponent, char type);
         char getEffect() override;
 };

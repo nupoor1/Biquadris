@@ -85,3 +85,5 @@ int Block::getCellsRemaining() const {return cellsRemaining;}
 bool Block::isCleared() const {return cellsRemaining == 0;}
 
 int Block::getPoints() const {return (level + 1) * (level + 1);}
+
+bool Block::tick() {return false;}

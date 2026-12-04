@@ -1,12 +1,14 @@
 import Game;
 import CommandInterpreter;
 import TextDisplay;
+import GraphicsDisplay;
 import LevelFactory;
 import <iostream>;
 import <string>;
 import <cstdlib>;
 import <sstream>;
 import <fstream>;
+import <memory>;
 
 namespace {
     bool takeArg(int argc, char *argv[], int &i, std::string &value, const std::string &flag) {
@@ -124,9 +126,9 @@ int main(int argc, char *argv[]) {
 
     TextDisplay text{&game};
 
+    std::unique_ptr<GraphicsDisplay> graphics;
     if (!textOnly) {
-        // add GraphicsDisplay here once that module is coded and implemented
-        // without -text both displays should be attached
+        graphics = std::make_unique<GraphicsDisplay>(&game);
     }
 
     CommandInterpreter interpreter;

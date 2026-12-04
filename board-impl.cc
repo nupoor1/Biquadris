@@ -14,9 +14,9 @@ void Board::placeBlock(Block &block) {
     }
 
     for (const Position &position : block.getCells()) {
-        cells[position.row][position.col].occupied = true;
-        cells[position.row][position.col].type = block.getType();
-        cells[position.row][position.col].block = &block;
+        cells[position.row][position.col].setOccupied(true);
+        cells[position.row][position.col].setType(block.getType());
+        cells[position.row][position.col].setBlock(&block);
     }
 }
 
@@ -26,7 +26,7 @@ bool Board::canFit(Block &block) {
             return false;
         }
 
-        if (cells[position.row][position.col].occupied) {
+        if (cells[position.row][position.col].isOccupied()) {
             return false;
         }
     }
@@ -41,7 +41,7 @@ int Board::clearFullRows() {
         bool filled = true;
 
         for (int j = 0; j < 11; ++j) {
-            if (!cells[i][j].occupied) {
+            if (!cells[i][j].isOccupied()) {
                 filled = false;
                 break;
             }
@@ -51,8 +51,8 @@ int Board::clearFullRows() {
             ++cleared;
 
             for (int col = 0; col < 11; ++col) {
-                if (cells[i][col].block != nullptr) {
-                    cells[i][col].block->loseCell();
+                if (cells[i][col].getBlock() != nullptr) {
+                    cells[i][col].getBlock()->loseCell();
                 }
             }
 
@@ -63,9 +63,7 @@ int Board::clearFullRows() {
             }
 
             for (int col = 0; col < 11; ++col) {
-                cells[0][col].occupied = false;
-                cells[0][col].type = ' ';
-                cells[0][col].block = nullptr;
+                cells[0][col].clear();
             }
 
             ++i;
@@ -78,7 +76,7 @@ int Board::clearFullRows() {
 bool Board::isGameOver() {
     for (int row = 0; row < 3; ++row) {
         for (int col = 0; col < 11; ++col) {
-            if (cells[row][col].occupied) {
+            if (cells[row][col].isOccupied()) {
                 return true;
             }
         }
@@ -92,11 +90,11 @@ bool Board::onMove(Block &block) {
 }
 
 char Board::visibleType(int row, int col) {
-    if (!cells[row][col].occupied) {
+    if (!cells[row][col].isOccupied()) {
         return ' ';
     }
 
-    return cells[row][col].type;
+    return cells[row][col].getType();
 }
 
 char Board::getEffect() {
@@ -107,8 +105,6 @@ BoardComponent* Board::removeEffect(char effect) {
     return this;
 }
 
-bool Block::tick() {return false;}
-
 // row clears shift Cell copies but not Block positions
 void Board::removeBlock(Block *block) {
     if (block == nullptr) {
@@ -117,10 +113,8 @@ void Board::removeBlock(Block *block) {
 
     for (int row = 0; row < 18; ++row) {
         for (int col = 0; col < 11; ++col) {
-            if (cells[row][col].block == block) {
-                cells[row][col].occupied = false;
-                cells[row][col].type = ' ';
-                cells[row][col].block = nullptr;
+            if (cells[row][col].getBlock() == block) {
+                cells[row][col].clear();
             }
         }
     }

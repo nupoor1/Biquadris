@@ -26,6 +26,8 @@ export class Player {
     std::vector<Block*> placed;
 
     void dropStar();
+    void awardClearedBlocks();
+    void tickDisappear(Block *exempt);
 
     public:
         Player() : board(new Board()), current(nullptr), next(nullptr), level(nullptr), score(0), hiScore(0), turnover(false),
@@ -54,6 +56,7 @@ export class Player {
         BoardComponent& getBoard();
         Level& getLevel();
         Block& getNextBlock();
+        Block* getCurrentBlock();
         void removeEffect(char effect);
         void addEffect(char effect);
         void setstartLevel(int n);

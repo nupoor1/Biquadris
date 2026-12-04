@@ -3,40 +3,34 @@ module Effect;
 import BoardComponent;
 import Block;
 
-Effect(BoardComponent* component) {
-    this->component = component;
-}
+Effect::Effect(BoardComponent* component) : component{component} {}
 
 Effect::~Effect() {
     delete component;
 }
 
 void Effect::placeBlock(Block &block) {
-    component->placeBlock();
+    component->placeBlock(block);
 }
 
 bool Effect::canFit(Block &block) {
-    component->canFit();
+    return component->canFit(block);
 }
 
 int Effect::clearFullRows() {
-    component->clearFullRows();
+    return component->clearFullRows();
 }
 
 bool Effect::isGameOver() {
-    component->isGameOver();
-}
-
-void Effect::dropStar() {
-    component->dropStar();
+    return component->isGameOver();
 }
 
 bool Effect::onMove(Block& block) {
-    component->onMove(block);
+    return component->onMove(block);
 }
 
 char Effect::visibleType(int row, int col) {
-    component->visibleType(row, col);
+    return component->visibleType(row, col);
 }
 
 void Effect::removeBlock(Block *block) {
@@ -44,7 +38,7 @@ void Effect::removeBlock(Block *block) {
 }
 
 BoardComponent* Effect::setComponent(BoardComponent* component) {
-    this->component = component
+    this->component = component;
 
     return this->component;
 }
@@ -62,12 +56,12 @@ BoardComponent* Effect::removeStack() {
 
 BoardComponent* Effect::removeEffect(char effect) {
     if (getEffect() == effect) {
-        BoardComponent* temp = component;
+        BoardComponent* rest = component;
         component = nullptr;
-        
+
         delete this;
-        
-        return temp;
+
+        return rest->removeEffect(effect);
     }
 
     component = component->removeEffect(effect);

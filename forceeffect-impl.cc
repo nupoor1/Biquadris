@@ -1,15 +1,9 @@
 module ForceEffect;
 
 import Effect;
-import Player;
+import BoardComponent;
 
-ForceEffect::ForceEffect(BoardComponent* component) {
-    this->component = component;
-}
-
-bool ForceEffect::change(Player& opponent, char type) {
-    return opponent.setBlock(type);
-}
+ForceEffect::ForceEffect(BoardComponent* component) : Effect{component} {}
 
 char ForceEffect::getEffect() {
     return 'f';

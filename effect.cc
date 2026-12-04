@@ -14,12 +14,11 @@ export class Effect : public BoardComponent {
         bool canFit(Block &block) override;
         int clearFullRows() override;
         bool isGameOver() override;
-        void dropStar() override;
+        bool onMove(Block& block) override;
+        char visibleType(int row, int col) override;
         void removeBlock(Block *block) override;
-        virtual bool onMove(Block& block) = 0;
-        virtual char visibleType(int row, int col) = 0;
         BoardComponent* setComponent(BoardComponent* component);
         BoardComponent* getComponent();
         BoardComponent* removeStack();
         BoardComponent* removeEffect(char effect) override;
-}
+};

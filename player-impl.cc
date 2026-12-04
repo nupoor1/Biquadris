@@ -142,6 +142,7 @@ void Player::drop() {
         }
     }
 
+    Block *dropped = current;
     board->placeBlock(*current);
     placed.push_back(current);
     current = nullptr;
@@ -152,19 +153,11 @@ void Player::drop() {
         score += lineScore * lineScore;
     }
 
+    awardClearedBlocks();
+    tickDisappear(dropped);
+
     if (level->onBlockPlaced(clearedrows)) {
         dropStar();
-    }
-
-    for (auto it = placed.begin(); it != placed.end(); ) {
-        if ((*it)->isCleared()) {
-            score += (*it)->getPoints();
-
-            delete *it;
-            it = placed.erase(it);
-        } else {
-            ++it;
-        }
     }
 
     if (score > hiScore) {
@@ -279,6 +272,10 @@ Block& Player::getNextBlock() {
     return *next;
 }
 
+Block* Player::getCurrentBlock() {
+    return current;
+}
+
 bool Player::isLost() {
     return (board->isGameOver() || (current && !board->canFit(*current)));
 }
@@ -334,5 +331,34 @@ void Player::dropStar() {
     if (clearedrows > 0) {
         int lineScore = level->getLevelNum() + clearedrows;
         score += lineScore * lineScore;
+    }
+
+    awardClearedBlocks();
+    tickDisappear(star);
+}
+
+void Player::awardClearedBlocks() {
+    for (auto it = placed.begin(); it != placed.end(); ) {
+        if ((*it)->isCleared()) {
+            score += (*it)->getPoints();
+
+            delete *it;
+            it = placed.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+void Player::tickDisappear(Block *exempt) {
+    for (auto it = placed.begin(); it != placed.end(); ) {
+        if (*it != exempt && (*it)->tick()) {
+            board->removeBlock(*it);
+
+            delete *it;
+            it = placed.erase(it);
+        } else {
+            ++it;
+        }
     }
 }
